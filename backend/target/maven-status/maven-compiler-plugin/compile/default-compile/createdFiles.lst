@@ -1,0 +1,7 @@
+com\newyearflame\Application.class
+com\newyearflame\entity\Blessing.class
+com\newyearflame\config\WebConfig.class
+com\newyearflame\controller\PageController.class
+com\newyearflame\controller\BlessingController.class
+com\newyearflame\service\BlessingService.class
+com\newyearflame\repository\BlessingRepository.class

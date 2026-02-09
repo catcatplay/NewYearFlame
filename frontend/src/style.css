@@ -1,0 +1,31 @@
+﻿:root {
+  color-scheme: only light;
+  --red-900: #700000;
+  --red-700: #9b111e;
+  --red-500: #c41e3a;
+  --gold-500: #f5c64b;
+  --gold-300: #ffe08a;
+  --ink: #2a0b0b;
+  --paper: #fff6e0;
+  --shadow: rgba(80, 10, 10, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'ZCOOL XiaoWei', 'STKaiti', 'KaiTi', serif;
+  background: radial-gradient(circle at top, #ffe8b5 0%, #ffd48a 18%, #c41e3a 65%, #800000 100%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
