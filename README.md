@@ -48,7 +48,8 @@ npm run build
 ```
 {
   "name": "张三",
-  "target": "朋友"
+  "target": "朋友",
+  "custom": "新年快乐，愿你平安喜乐！"
 }
 ```
 返回：
@@ -58,10 +59,10 @@ npm run build
   "content": "张三 为 朋友 送上最真挚的新年祝福：身体健康，万事如意，事业有成！"
 }
 ```
+说明：`custom` 可选，提供则使用自定义祝福；为空则使用模板随机生成。
 
 ### 查询祝福
 `GET /api/blessing/{id}`
 
 ### 分享页
 `GET /b/{id}`
-

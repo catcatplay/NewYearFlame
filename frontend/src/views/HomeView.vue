@@ -15,6 +15,20 @@
           祝福对象
           <input v-model="target" type="text" placeholder="例如：朋友" />
         </label>
+        <div class="mode">
+          <label class="radio">
+            <input v-model="mode" type="radio" value="template" />
+            使用模板生成
+          </label>
+          <label class="radio">
+            <input v-model="mode" type="radio" value="custom" />
+            自定义祝福
+          </label>
+        </div>
+        <label v-if="mode === 'custom'">
+          自定义祝福内容
+          <textarea v-model="custom" rows="4" placeholder="写下你的祝福语"></textarea>
+        </label>
         <button :disabled="loading" type="submit">
           {{ loading ? '生成中...' : '生成祝福' }}
         </button>
@@ -40,6 +54,8 @@ const target = ref('');
 const content = ref('');
 const shareUrl = ref('');
 const loading = ref(false);
+const mode = ref('template');
+const custom = ref('');
 
 const handleCreate = async () => {
   loading.value = true;
@@ -47,7 +63,11 @@ const handleCreate = async () => {
     const res = await fetch('/api/blessing', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: name.value, target: target.value })
+      body: JSON.stringify({
+        name: name.value,
+        target: target.value,
+        custom: mode.value === 'custom' ? custom.value : ''
+      })
     });
     if (!res.ok) {
       throw new Error('请求失败');
@@ -142,6 +162,30 @@ h1 {
 .form {
   display: grid;
   gap: 18px;
+}
+
+.mode {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: #5b0b0b;
+}
+
+textarea {
+  border: 1px solid rgba(155, 17, 30, 0.35);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 16px;
+  background: #fff;
+  resize: vertical;
+  font-family: inherit;
 }
 
 label {

@@ -22,7 +22,8 @@ public class BlessingController {
     public Map<String, String> create(@RequestBody Map<String, String> payload) {
         String name = payload.get("name");
         String target = payload.get("target");
-        Blessing blessing = service.createBlessing(name, target);
+        String custom = payload.get("custom");
+        Blessing blessing = service.createBlessing(name, target, custom);
 
         Map<String, String> result = new HashMap<>();
         result.put("id", blessing.getId());

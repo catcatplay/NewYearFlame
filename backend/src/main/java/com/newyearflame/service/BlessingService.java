@@ -32,11 +32,17 @@ public class BlessingService {
         this.repository = repository;
     }
 
-    public Blessing createBlessing(String name, String target) {
+    public Blessing createBlessing(String name, String target, String customContent) {
         String safeName = normalize(name, "你");
         String safeTarget = normalize(target, "朋友");
-        String template = TEMPLATES.get(ThreadLocalRandom.current().nextInt(TEMPLATES.size()));
-        String content = template.replace("{name}", safeName).replace("{target}", safeTarget);
+        String content;
+        if (customContent != null && !customContent.trim().isEmpty()) {
+            String trimmed = customContent.trim();
+            content = safeName + " 祝 " + safeTarget + "：" + trimmed;
+        } else {
+            String template = TEMPLATES.get(ThreadLocalRandom.current().nextInt(TEMPLATES.size()));
+            content = template.replace("{name}", safeName).replace("{target}", safeTarget);
+        }
 
         String id = UUID.randomUUID().toString().replace("-", "");
         Blessing blessing = new Blessing(id, safeName, safeTarget, content, LocalDateTime.now());
